@@ -7,6 +7,6 @@ terraform {
     }
 }
 
-provider "kuberenetes" {
+provider "kubernetes" {
     config_path = "~/.kube/config"
 }
