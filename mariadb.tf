@@ -1,33 +1,32 @@
-# Definisikan Pod untuk MariaDB
 resource "kubernetes_pod" "mariadb" {
   metadata {
     name = "mariadb-pod"
     labels = {
-      app = "mariadb" # Label ini penting untuk di-select oleh Service
+      app = "mariadb"
     }
   }
 
   spec {
     container {
       name  = "mariadb"
-      image = "mariadb:latest" # Gunakan tag image yang spesifik
+      image = "mariadb:latest" # Gunakan tag spesifik
 
       port {
         container_port = 3306
       }
 
       env {
-        name = ""
+        name = "MARIADB_ROOT_PASSWORD"
         value_from {
           secret_key_ref {
             name = "mariadb-secret"
-            key  = "YzJsemEyRnRZWEpwWVdSaQ=="
+            key  = "mariadb-password"
           }
         }
       }
-
+      
       env {
-        name  = "siska"
+        name  = "MARIADB_DATABASE"
         value = "agus"
       }
 
@@ -60,7 +59,7 @@ resource "kubernetes_service" "mariadb" {
     port {
       port        = 3306
       target_port = 3306
-      node_port   = 30036 # Tentukan NodePort untuk akses eksternal
+      node_port   = 30036
     }
 
     type = "NodePort"
